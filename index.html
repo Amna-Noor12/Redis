@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redis + Express + MongoDB API Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>API Dashboard</h1>
+                <p>Redis | Express | MongoDB | Node.js</p>
+            </div>
+            <div id="status-container" class="status-container">
+                <div class="status-item">
+                    <span class="status-dot" id="redis-status"></span>
+                    <span>Redis: <strong id="redis-text">Checking...</strong></span>
+                </div>
+                <div class="status-item">
+                    <span class="status-dot" id="mongo-status"></span>
+                    <span>MongoDB: <strong id="mongo-text">Checking...</strong></span>
+                </div>
+                <div class="status-item">
+                    <span class="status-dot" id="server-status"></span>
+                    <span>Server: <strong id="server-text">Checking...</strong></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- User Management Section -->
+            <section class="section">
+                <div class="section-header">
+                    <h2>User Management</h2>
+                </div>
+                
+                <div class="form-group">
+                    <h3>Create New User</h3>
+                    <div class="form-inputs">
+                        <input type="text" id="userName" placeholder="Name" class="input-field">
+                        <input type="email" id="userEmail" placeholder="Email" class="input-field">
+                        <button onclick="createUser()" class="btn btn-primary">Create User</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <h3>Get All Users</h3>
+                    <button onclick="getUsers()" class="btn btn-secondary">Fetch Users</button>
+                </div>
+
+                <div id="users-result" class="result-container">
+                    <p class="text-muted">Results will appear here...</p>
+                </div>
+            </section>
+
+            <!-- Cache Management Section -->
+            <section class="section">
+                <div class="section-header">
+                    <h2>Cache Management (Redis)</h2>
+                </div>
+
+                <div class="form-group">
+                    <h3>Store Data in Cache</h3>
+                    <div class="form-inputs">
+                        <input type="text" id="cacheKey" placeholder="Cache Key" class="input-field">
+                        <textarea id="cacheValue" placeholder='{"message": "Hello Redis!"}' class="input-field textarea"></textarea>
+                        <input type="number" id="cacheTTL" placeholder="TTL (seconds)" value="300" class="input-field">
+                        <button onclick="storeCache()" class="btn btn-primary">Store in Cache</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <h3>Retrieve from Cache</h3>
+                    <div class="form-inputs">
+                        <input type="text" id="retrieveKey" placeholder="Cache Key" class="input-field">
+                        <button onclick="retrieveCache()" class="btn btn-secondary">Get Cache</button>
+                    </div>
+                </div>
+
+                <div id="cache-result" class="result-container">
+                    <p class="text-muted">Results will appear here...</p>
+                </div>
+            </section>
+
+            <!-- TODO Management Section -->
+            <section class="section">
+                <div class="section-header">
+                    <h2>TODO Management (MongoDB)</h2>
+                </div>
+
+                <div class="form-group">
+                    <h3>Create New TODO</h3>
+                    <div class="form-inputs">
+                        <input type="text" id="todoTitle" placeholder="TODO Title (Required)" class="input-field">
+                        <textarea id="todoDescription" placeholder="Description (Optional)" class="input-field textarea"></textarea>
+                        <input type="text" id="todoCategory" placeholder="Category (Default: General)" class="input-field">
+                        <input type="date" id="todoDueDate" class="input-field" title="Set due date">
+                        <button onclick="createTodo()" class="btn btn-primary">Create TODO</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <h3>Get All TODOs</h3>
+                    <button onclick="getTodos()" class="btn btn-secondary">Fetch TODOs</button>
+                </div>
+
+                <div class="form-group">
+                    <h3>Get TODO by ID</h3>
+                    <div class="form-inputs">
+                        <input type="text" id="todoId" placeholder="TODO ID" class="input-field" title="Enter TODO ID">
+                        <button onclick="getTodoById()" class="btn btn-secondary">Get TODO</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <h3>Update TODO</h3>
+                    <div class="form-inputs">
+                        <input type="text" id="updateTodoId" placeholder="TODO ID" class="input-field" title="Enter TODO ID">
+                        <input type="text" id="updateTitle" placeholder="New Title" class="input-field" title="Enter new title">
+                        <input type="checkbox" id="updateCompleted">
+                        <label for="updateCompleted">Mark as Completed</label>
+                        <button onclick="updateTodo()" class="btn btn-warning">Update TODO</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <h3>Delete TODO</h3>
+                    <div class="form-inputs">
+                        <input type="text" id="deleteTodoId" placeholder="TODO ID" class="input-field" title="Enter TODO ID">
+                        <button onclick="deleteTodo()" class="btn btn-danger">Delete TODO</button>
+                    </div>
+                </div>
+
+                <div id="todo-result" class="result-container">
+                    <p class="text-muted">Results will appear here...</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Redis Express Node.js API Dashboard | Open on <a href="http://localhost:5000" target="_blank" rel="noopener">http://localhost:5000</a></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
